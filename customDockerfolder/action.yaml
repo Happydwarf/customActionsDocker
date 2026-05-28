@@ -1,17 +1,14 @@
-name: Message Docker
-description: Message Docker
-
+name: "Docker Message Action"
+description: "Une action Docker qui génère et affiche un message personnalisé"
 inputs:
-  message: # id of input
-    description: Message to display
+  message:
+    description: "Le message à afficher"
     required: true
-
 outputs:
-  output-message: # id of output
-    description: The output of the message
-
+  output-message:
+    description: "Le message généré par l'action"
 runs:
-  using: docker
-  image: dockerFile
+  using: "docker"
+  image: "Dockerfile"
   args:
     - ${{ inputs.message }}

@@ -1,18 +1,17 @@
-name: CustomDocker
-
+name: "Exemple de workflow"
 on:
   push:
-    branches: 
+    branches:
       - main
-    workflow_dispatch:
 
 jobs:
-  build: 
+  greet-user:
     runs-on: ubuntu-latest
-    name: Création de l'image docker
     steps:
-      - uses: actions/checkout@v4
-      - name: Executer l'action Docker
-        uses: ./customDockerfolder
-        with:
-          message: 'Bonjour Monsieur'
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Exécuter l'action Docker
+      uses: ./customDockerfolder # Utilise l'action locale
+      with:
+        message: "Salut de l'action Docker"
