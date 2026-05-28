@@ -1,0 +1,17 @@
+name: Message Docker
+description: Message Docker
+
+inputs:
+  message: # id of input
+    description: Message to display
+    required: true
+
+outputs:
+  output-message: # id of output
+    description: The output of the message
+
+runs:
+  using: docker
+  image: dockerFile
+  args:
+    - ${{ inputs.message }}

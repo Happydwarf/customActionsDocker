@@ -1,0 +1,17 @@
+name: CustomDocker
+
+on:
+  push:
+    branches: 
+      - main
+
+jobs:
+  build: 
+    runs-on: ubuntu-latest
+    name: Création de l'image docker
+    steps:
+      - uses: actions/checkout@v4
+      - name: Executer l'action Docker
+        uses: ./customDockerfolder
+        with:
+          message: 'Bonjour Monsieur'
